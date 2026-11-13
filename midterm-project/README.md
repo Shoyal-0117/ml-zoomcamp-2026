@@ -160,12 +160,42 @@ curl http://localhost:9696/health
 The service is deployed on **Render** and publicly accessible at:
 
 ```
-https://<your-render-url>.onrender.com/predict
+https://diabetes-risk-prediction-vp95.onrender.com/predict
 ```
 
 > Note: Free tier spins down after inactivity. First request may take ~30 seconds to wake up.
 
 ---
+
+
+> Note: Free tier spins down after inactivity. First request may take ~30 seconds to wake up.
+
+**Test the live API:**
+
+```bash
+curl -X POST https://diabetes-risk-prediction-vp95.onrender.com/predict \
+     -H "Content-Type: application/json" \
+     -d '{
+           "Pregnancies": 8,
+           "Glucose": 183,
+           "BloodPressure": 64,
+           "SkinThickness": 0,
+           "Insulin": 0,
+           "BMI": 23.3,
+           "DiabetesPedigreeFunction": 0.672,
+           "Age": 32
+         }'
+```
+
+**Expected response:**
+
+```json
+{
+  "diabetes_probability": 0.6569,
+  "diabetes_risk": "high",
+  "prediction": 1
+}
+```
 
 ## Dependencies
 
